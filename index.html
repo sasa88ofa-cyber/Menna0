@@ -23,9 +23,10 @@ button{font-family:inherit;cursor:pointer}
 }
 .back-btn{margin-top:20px}
 
-/* PASSWORD */
+/* شاشة الباسورد */
 #passwordPage{
- background:linear-gradient(135deg,#ffb6d5,#f6a6cb,#c9a5e9);color:white
+ background:linear-gradient(135deg,#ffb6d5,#f6a6cb,#c9a5e9);
+ color:white
 }
 .password-card{
  width:min(100%,360px);padding:32px 22px;
@@ -40,7 +41,7 @@ button{font-family:inherit;cursor:pointer}
 }
 .error{display:none;color:#8d164d;margin-top:12px}
 
-/* CHOICE */
+/* شاشة الاختيار */
 #choicePage{background:linear-gradient(135deg,#ffe1ed,#e6c7fa,#ffd7e9)}
 .choice-title{color:#a82f70;font-size:29px;margin-bottom:10px}
 .choice-description{color:#75415e;margin-bottom:25px}
@@ -52,21 +53,26 @@ button{font-family:inherit;cursor:pointer}
 .choice-card h2{color:#b63876;font-size:24px}
 .choice-card p{color:#81546c;margin-top:6px}
 
-/* BIRTHDAY */
+/* عيد الميلاد */
 #birthdayPage{
- background:linear-gradient(145deg,#ffe0ed,#ffc0da,#e8c2f5);color:#85365f
+ background:linear-gradient(145deg,#ffe0ed,#ffc0da,#e8c2f5);
+ color:#85365f
 }
 .birthday-title{font-size:28px;margin-bottom:12px}
 .birthday-subtitle{margin-bottom:30px}
+
 .envelope{
  width:min(85vw,310px);height:190px;position:relative;
  background:#d979a8;border-radius:12px;cursor:pointer;
- box-shadow:0 15px 35px #a84a7655
+ box-shadow:0 15px 35px #a84a7655;
+ transition:transform .3s
 }
+.envelope:hover{transform:translateY(-5px)}
 .envelope:before{
  content:"";position:absolute;top:0;left:0;right:0;margin:auto;
  width:0;height:0;border-left:155px solid transparent;
- border-right:155px solid transparent;border-top:105px solid #f4a9ca;z-index:3
+ border-right:155px solid transparent;border-top:105px solid #f4a9ca;
+ z-index:3
 }
 .envelope:after{
  content:"❤️";position:absolute;top:65px;left:50%;
@@ -77,18 +83,36 @@ button{font-family:inherit;cursor:pointer}
  color:white;font-weight:bold;z-index:5
 }
 .envelope-hint{margin-top:24px}
+
+/* صورة الجواب */
 #letterOverlay{
- display:none;position:fixed;inset:0;z-index:20;
- background:#fff0f6;padding:12px;align-items:center;justify-content:center
+ display:none;position:fixed;inset:0;z-index:100;
+ background:#fff0f6;
+ padding:0;
+ align-items:center;justify-content:center;
 }
 #letterOverlay.show{display:flex}
-#letterOverlay img{width:100%;height:100%;object-fit:contain}
+#letterOverlay img{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ background:#fff0f6
+}
 .close-letter{
- position:absolute;top:12px;left:12px;border:0;border-radius:50%;
- width:42px;height:42px;background:#e85b94;color:white;font-size:23px;z-index:22
+ position:absolute;top:12px;left:12px;z-index:102;
+ border:0;border-radius:50%;width:42px;height:42px;
+ background:#e85b94;color:white;font-size:25px
+}
+#imageError{
+ display:none;
+ position:absolute;
+ top:50%;left:50%;transform:translate(-50%,-50%);
+ width:85%;color:#a22;text-align:center;
+ background:white;padding:20px;border-radius:15px
 }
 
-/* NEW YEAR */
+/* رأس السنة */
 #newYearPage{
  background:radial-gradient(ellipse at 50% 25%,#29466b,#10182d 65%,#060a16);
  color:white;position:relative;overflow:hidden
@@ -111,9 +135,9 @@ button{font-family:inherit;cursor:pointer}
 .tree-instruction{color:#ffe4ad;font-size:15px;margin-top:5px;z-index:2}
 .tree-status{font-size:12px;color:#cbd6e8;margin-top:5px;z-index:2}
 
-/* MESSAGE */
+/* رسالة رأس السنة */
 #newYearMessage{
- display:none;position:fixed;inset:0;z-index:30;overflow-y:auto;
+ display:none;position:fixed;inset:0;z-index:110;overflow-y:auto;
  padding:20px 14px;background:linear-gradient(145deg,#10182e,#273d5b,#11172b);
  align-items:center;justify-content:center
 }
@@ -136,7 +160,7 @@ button{font-family:inherit;cursor:pointer}
 
 <body>
 
-<!-- PASSWORD -->
+<!-- الباسورد -->
 <section class="page active" id="passwordPage">
  <div class="password-card">
   <h1>أهلا بيكي يا منة ❤️</h1>
@@ -147,7 +171,7 @@ button{font-family:inherit;cursor:pointer}
  </div>
 </section>
 
-<!-- CHOICE -->
+<!-- الاختيار -->
 <section class="page" id="choicePage">
  <h1 class="choice-title">اختاري مناسبتك ❤️</h1>
  <p class="choice-description">عندك مفاجأتين مستنيينك</p>
@@ -163,7 +187,7 @@ button{font-family:inherit;cursor:pointer}
  </div>
 </section>
 
-<!-- BIRTHDAY -->
+<!-- عيد الميلاد -->
 <section class="page" id="birthdayPage">
  <h1 class="birthday-title">كل سنة وإنتي طيبة يا منة ❤️</h1>
  <p class="birthday-subtitle">فيه جواب صغير مستنيكي جوا الظرف</p>
@@ -176,12 +200,21 @@ button{font-family:inherit;cursor:pointer}
  <button class="main-btn back-btn" onclick="showPage('choicePage')">رجوع</button>
 </section>
 
+<!-- نافذة الجواب -->
 <div id="letterOverlay">
  <button class="close-letter" onclick="closeLetter()">×</button>
- <img src="letter.jpg" alt="رسالة عيد الميلاد">
+ <img
+  id="letterImage"
+  src="./letter.jpg"
+  alt="جواب منة"
+  onerror="showImageError()"
+ >
+ <p id="imageError">
+  الصورة مش موجودة! اتأكدي إن اسمها letter.jpg وإنها موجودة بجانب index.html
+ </p>
 </div>
 
-<!-- NEW YEAR -->
+<!-- رأس السنة -->
 <section class="page" id="newYearPage">
  <h1 class="ny-title">Happy New Year 2027 🎄</h1>
  <p class="ny-subtitle">سنة جديدة وحكاية جديدة يا منة</p>
@@ -190,12 +223,12 @@ button{font-family:inherit;cursor:pointer}
   <canvas id="treeCanvas"></canvas>
  </div>
 
- <p class="tree-instruction">استني الشجرة تتبني قدامك واضغطي عليها ❤️</p>
+ <p class="tree-instruction">اضغطي على الشجرة بعد اكتمالها ❤️</p>
  <p class="tree-status" id="treeStatus">بداية الحكاية...</p>
  <button class="main-btn back-btn" onclick="showPage('choicePage')">رجوع</button>
 </section>
 
-<!-- NEW YEAR LETTER -->
+<!-- رسالة رأس السنة -->
 <div id="newYearMessage">
  <div class="message-card">
   <h2>كل سنة وإنتي طيبة يا منة ❤️</h2>
@@ -216,7 +249,7 @@ button{font-family:inherit;cursor:pointer}
 
 بحبك يا منة ويا رب تكون كل سنينك حلوة زي قلبك</p>
 
-  <div class="signature">من مصطفى إبراهيم ❤️</div>
+  <div class="signature">من مصطفى إبراهيم ❤️🎄</div>
   <button class="main-btn back-btn" onclick="closeNewYearMessage()">رجوع للشجرة 🎄</button>
  </div>
 </div>
@@ -225,7 +258,7 @@ button{font-family:inherit;cursor:pointer}
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- document.getElementById('letterOverlay').classList.remove('show');
+ closeLetter();
  document.getElementById('newYearMessage').classList.remove('show');
  window.scrollTo(0,0);
 }
@@ -246,15 +279,37 @@ document.getElementById('passwordInput').addEventListener('keydown',e=>{
  if(e.key==="Enter")checkPassword();
 });
 
-function openBirthday(){showPage('birthdayPage')}
-function openLetter(){document.getElementById('letterOverlay').classList.add('show')}
-function closeLetter(){document.getElementById('letterOverlay').classList.remove('show')}
+function openBirthday(){
+ showPage('birthdayPage');
+}
+
+function openLetter(){
+ const overlay=document.getElementById('letterOverlay');
+ const img=document.getElementById('letterImage');
+ const error=document.getElementById('imageError');
+
+ error.style.display="none";
+ img.style.display="block";
+
+ // إعادة تحميل الصورة عند فتح الجواب
+ img.src="./letter.jpg";
+ overlay.classList.add('show');
+}
+
+function closeLetter(){
+ document.getElementById('letterOverlay').classList.remove('show');
+}
+
+function showImageError(){
+ document.getElementById('letterImage').style.display="none";
+ document.getElementById('imageError').style.display="block";
+}
 
 function openNewYear(){
  showPage('newYearPage');
  setTimeout(()=>{
   if(window.startChristmasTree)window.startChristmasTree();
- },150);
+ },200);
 }
 
 function openNewYearMessage(){
@@ -268,7 +323,7 @@ function closeNewYearMessage(){
 }
 </script>
 
-<!-- THREE.JS -->
+<!-- مكتبة THREE.JS -->
 <script type="importmap">
 {
  "imports":{
@@ -287,8 +342,6 @@ let scene,camera,renderer;
 let treeParts=[];
 let startTime=0;
 let animationFrame=null;
-let animationStarted=false;
-
 window.treeIsReady=false;
 
 function addGrowingPart(object,delay,duration){
@@ -305,8 +358,7 @@ function makeBranch(group,start,end){
  const branch=new THREE.Mesh(
   new THREE.CylinderGeometry(.018,.075,length,7),
   new THREE.MeshStandardMaterial({
-   color:0x68472c,
-   roughness:1
+   color:0x68472c,roughness:1
   })
  );
 
@@ -319,30 +371,23 @@ function makeBranch(group,start,end){
  group.add(branch);
 }
 
-/* إنشاء أوراق الصنوبر الكثيفة */
-function createNeedleMesh(group,level,progress,angle,branchLength,delay){
+/* أوراق صنوبر كثيفة باستخدام InstancedMesh */
+function createNeedleMesh(group,level,progress,angle,branchLength){
 
- const needleGeometry=new THREE.ConeGeometry(.025,1,5);
-
- const needleMaterial=new THREE.MeshStandardMaterial({
-  color:0xffffff,
-  roughness:.9,
-  vertexColors:true
+ const geometry=new THREE.ConeGeometry(.025,1,5);
+ const material=new THREE.MeshStandardMaterial({
+  color:0xffffff,roughness:.9,vertexColors:true
  });
 
- const clusters=8;
- const needlesPerCluster=15;
- const total=clusters*needlesPerCluster;
-
+ const clusters=9;
+ const needlesPerCluster=18;
  const foliage=new THREE.InstancedMesh(
-  needleGeometry,needleMaterial,total
+  geometry,material,clusters*needlesPerCluster
  );
 
- foliage.castShadow=true;
- foliage.receiveShadow=true;
-
  const dummy=new THREE.Object3D();
- const greenPalette=[
+
+ const greens=[
   new THREE.Color(0x164d2b),
   new THREE.Color(0x205d32),
   new THREE.Color(0x286b38),
@@ -357,28 +402,24 @@ function createNeedleMesh(group,level,progress,angle,branchLength,delay){
  let index=0;
 
  for(let c=0;c<clusters;c++){
-
-  const t=.18+c*.105;
+  const t=.15+c*.095;
   const distance=branchLength*t;
-
   const center=new THREE.Vector3(
-   radial.x*distance,
-   -.32*t,
-   radial.z*distance
+   radial.x*distance,-.32*t,radial.z*distance
   );
 
-  const localSize=(.48*(1-progress*.83))*(1-c*.035);
+  const size=.48*(1-progress*.83)*(1-c*.035);
 
   for(let n=0;n<needlesPerCluster;n++){
-
    const a=(n/needlesPerCluster)*Math.PI*2;
+
    const around=new THREE.Vector3(
     Math.cos(a),0,Math.sin(a)
    );
 
-   const sideways=around.clone().multiplyScalar(localSize*.22);
-
-   const position=center.clone().add(sideways);
+   const position=center.clone().add(
+    around.clone().multiplyScalar(size*.22)
+   );
 
    const direction=radial.clone().multiplyScalar(.75)
     .add(tangent.clone().multiplyScalar(Math.sin(a)*.45))
@@ -390,36 +431,28 @@ function createNeedleMesh(group,level,progress,angle,branchLength,delay){
     new THREE.Vector3(0,1,0),direction
    );
 
-   const needleLength=localSize*(.8+Math.random()*.65);
-   const needleWidth=.65+Math.random()*.6;
-
+   const needleLength=size*(.8+Math.random()*.65);
    dummy.scale.set(
-    needleWidth,
+    .65+Math.random()*.6,
     needleLength,
-    needleWidth
+    .65+Math.random()*.6
    );
 
    dummy.updateMatrix();
    foliage.setMatrixAt(index,dummy.matrix);
-
-   const color=greenPalette[
-    Math.floor(Math.random()*greenPalette.length)
-   ];
-   foliage.setColorAt(index,color);
-
+   foliage.setColorAt(
+    index,greens[Math.floor(Math.random()*greens.length)]
+   );
    index++;
   }
  }
 
  foliage.instanceMatrix.needsUpdate=true;
  if(foliage.instanceColor)foliage.instanceColor.needsUpdate=true;
-
  group.add(foliage);
 }
 
-/* إنشاء طبقة كاملة من الفروع */
 function createTreeLayer(level,totalLevels){
-
  const progress=level/(totalLevels-1);
  const y=1.1+level*.46;
  const radius=2.55*Math.pow(1-progress,.82)+.09;
@@ -430,10 +463,8 @@ function createTreeLayer(level,totalLevels){
  const branchCount=level<3?16:18;
 
  for(let j=0;j<branchCount;j++){
-
   const angle=(j/branchCount)*Math.PI*2+level*.39;
-  const variation=.85+Math.random()*.3;
-  const length=radius*variation;
+  const length=radius*(.85+Math.random()*.3);
 
   const radial=new THREE.Vector3(
    Math.cos(angle),0,Math.sin(angle)
@@ -441,24 +472,17 @@ function createTreeLayer(level,totalLevels){
 
   const start=new THREE.Vector3(0,-.06,0);
   const end=new THREE.Vector3(
-   radial.x*length,
-   -.35,
-   radial.z*length
+   radial.x*length,-.35,radial.z*length
   );
 
   makeBranch(layer,start,end);
+  createNeedleMesh(layer,level,progress,angle,length);
 
-  createNeedleMesh(
-   layer,level,progress,angle,length,0
-  );
-
-  // أغصان صغيرة إضافية على طول الفرع
+  // فروع صغيرة جانبية لملء الفراغات
   for(let k=1;k<=4;k++){
-
    const t=k/5;
    const twigStart=start.clone().lerp(end,t);
    const twigLength=length*(.27*(1-t)+.08);
-
    const twigAngle=angle+(k%2===0?-.55:.55);
 
    const twigEnd=twigStart.clone().add(
@@ -471,14 +495,12 @@ function createTreeLayer(level,totalLevels){
 
    makeBranch(layer,twigStart,twigEnd);
 
-   // مجموعة أوراق إضافية تغطي الفراغات
    const miniLeaves=new THREE.Group();
    miniLeaves.position.copy(twigEnd);
    miniLeaves.rotation.y=twigAngle;
 
    for(let n=0;n<8;n++){
     const a=n*Math.PI/4;
-
     const leaf=new THREE.Mesh(
      new THREE.ConeGeometry(.035,.4*(1-progress*.7),5),
      new THREE.MeshStandardMaterial({
@@ -499,13 +521,10 @@ function createTreeLayer(level,totalLevels){
   }
  }
 
- const delay=1.1+level*.39;
- addGrowingPart(layer,delay,.72);
+ addGrowingPart(layer,1.1+level*.39,.72);
 }
 
-/* بناء المجسم */
 function createTree(){
-
  scene=new THREE.Scene();
  scene.fog=new THREE.FogExp2(0x10182d,.018);
 
@@ -514,9 +533,7 @@ function createTree(){
  camera.lookAt(0,4.1,0);
 
  renderer=new THREE.WebGLRenderer({
-  canvas,
-  alpha:true,
-  antialias:true
+  canvas,alpha:true,antialias:true
  });
 
  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
@@ -526,8 +543,7 @@ function createTree(){
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  renderer.toneMappingExposure=1.25;
 
- const ambient=new THREE.HemisphereLight(0xc7dcff,0x26321f,2);
- scene.add(ambient);
+ scene.add(new THREE.HemisphereLight(0xc7dcff,0x26321f,2));
 
  const moon=new THREE.DirectionalLight(0xc7dcff,2.5);
  moon.position.set(-6,12,8);
@@ -551,7 +567,6 @@ function createTree(){
 
  // الجذع
  const trunkGroup=new THREE.Group();
-
  const trunk=new THREE.Mesh(
   new THREE.CylinderGeometry(.19,.32,4.5,14),
   new THREE.MeshStandardMaterial({
@@ -561,16 +576,15 @@ function createTree(){
  trunk.position.y=2.25;
  trunk.castShadow=true;
  trunkGroup.add(trunk);
-
  addGrowingPart(trunkGroup,.05,1.5);
 
- // طبقات الفروع والأوراق
+ // طبقات الشجرة
  const totalLevels=15;
  for(let level=0;level<totalLevels;level++){
   createTreeLayer(level,totalLevels);
  }
 
- // سلك الأنوار
+ // سلك الزينة
  const points=[];
  for(let i=0;i<=300;i++){
   const t=i/300;
@@ -584,52 +598,39 @@ function createTree(){
  }
 
  const curve=new THREE.CatmullRomCurve3(points);
-
  const garland=new THREE.Mesh(
   new THREE.TubeGeometry(curve,400,.024,6,false),
   new THREE.MeshStandardMaterial({
    color:0xd8a43d,metalness:.6,roughness:.3
   })
  );
-
  addGrowingPart(garland,7.5,1.5);
 
- // أنوار ملونة
+ // الأنوار
  const lightGroup=new THREE.Group();
 
  for(let i=0;i<105;i++){
   const point=curve.getPoint(i/105);
-
   const bulb=new THREE.Mesh(
    new THREE.SphereGeometry(.047,10,10),
    new THREE.MeshBasicMaterial({
     color:[0xffd77a,0xff668a,0x78caff,0xfff1bd][i%4]
    })
   );
-
   bulb.position.copy(point);
   lightGroup.add(bulb);
  }
-
  addGrowingPart(lightGroup,8,1.2);
 
  // كرات الزينة
  const ornamentGroup=new THREE.Group();
-
  const ballMaterials=[
-  new THREE.MeshPhysicalMaterial({
-   color:0xc51f32,metalness:.4,roughness:.16
-  }),
-  new THREE.MeshPhysicalMaterial({
-   color:0xe8ad37,metalness:.8,roughness:.17
-  }),
-  new THREE.MeshPhysicalMaterial({
-   color:0x244f9b,metalness:.4,roughness:.2
-  })
+  new THREE.MeshPhysicalMaterial({color:0xc51f32,metalness:.4,roughness:.16}),
+  new THREE.MeshPhysicalMaterial({color:0xe8ad37,metalness:.8,roughness:.17}),
+  new THREE.MeshPhysicalMaterial({color:0x244f9b,metalness:.4,roughness:.2})
  ];
 
  for(let i=0;i<38;i++){
-
   const t=.12+Math.random()*.8;
   const angle=Math.random()*Math.PI*2;
   const r=2.5*(1-t)+.13;
@@ -644,11 +645,9 @@ function createTree(){
    1.2+t*6.8,
    Math.sin(angle)*r
   );
-
   ball.castShadow=true;
   ornamentGroup.add(ball);
  }
-
  addGrowingPart(ornamentGroup,8.5,1.1);
 
  // النجمة الذهبية
@@ -656,13 +655,11 @@ function createTree(){
  starGroup.position.set(0,8.5,0);
 
  const starShape=new THREE.Shape();
-
  for(let i=0;i<10;i++){
   const angle=Math.PI/2+i*Math.PI/5;
   const r=i%2===0?.48:.21;
   const x=Math.cos(angle)*r;
   const y=Math.sin(angle)*r;
-
   if(i===0)starShape.moveTo(x,y);
   else starShape.lineTo(x,y);
  }
@@ -679,16 +676,12 @@ function createTree(){
    emissive:0xffa900,emissiveIntensity:.6
   })
  );
-
  star.castShadow=true;
  starGroup.add(star);
-
- const starLight=new THREE.PointLight(0xffd36c,15,5);
- starGroup.add(starLight);
-
+ starGroup.add(new THREE.PointLight(0xffd36c,15,5));
  addGrowingPart(starGroup,9.3,1.5);
 
- // ثلج متساقط
+ // الثلج
  const snowPositions=[];
  for(let i=0;i<170;i++){
   snowPositions.push(
@@ -710,7 +703,6 @@ function createTree(){
    color:0xffffff,size:.045,transparent:true,opacity:.75
   })
  );
-
  scene.add(snow);
 
  resize();
@@ -718,10 +710,8 @@ function createTree(){
 
 function resize(){
  if(!renderer)return;
-
  const width=canvas.clientWidth;
  const height=canvas.clientHeight;
-
  if(!width||!height)return;
 
  renderer.setSize(width,height,false);
@@ -730,7 +720,6 @@ function resize(){
 }
 
 function startChristmasTree(){
-
  if(!renderer)createTree();
 
  treeParts.forEach(part=>{
@@ -739,7 +728,6 @@ function startChristmasTree(){
  });
 
  startTime=performance.now();
- animationStarted=true;
  window.treeIsReady=false;
 
  statusText.textContent="الجذع بيبدأ يظهر من الأرض...";
@@ -749,9 +737,6 @@ function startChristmasTree(){
 }
 
 function animate(){
-
- if(!animationStarted)return;
-
  const elapsed=(performance.now()-startTime)/1000;
 
  treeParts.forEach(part=>{
@@ -761,7 +746,6 @@ function animate(){
 
   if(progress>0){
    part.object.visible=true;
-
    const eased=1-Math.pow(1-progress,3);
    part.object.scale.setScalar(.001+eased*.999);
   }
