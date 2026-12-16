@@ -3,128 +3,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عيد ميلاد منة ❤️</title>
+<title>إلى منة ❤️</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial;
+ background:linear-gradient(135deg,#ffe0ed,#f6a9ca,#fce4ef);
+ color:#85264f;
+ text-align:center;
+ min-height:100vh;
+ overflow-x:hidden;
 }
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Tahoma, Arial, sans-serif;
-    background: linear-gradient(135deg, #ffe0ed, #f8b5d0, #fbd9e9);
-    color: #8d2452;
-    overflow-x: hidden;
-    text-align: center;
+.page{display:none;min-height:100vh;padding:25px 15px}
+.page.active{display:flex;align-items:center;justify-content:center}
+.card{
+ width:min(95%,520px);
+ padding:30px 20px;
+ border-radius:25px;
+ background:#ffffffd9;
+ box-shadow:0 10px 35px #a52d6030;
 }
-
-.heart {
-    position: fixed;
-    bottom: -40px;
-    color: rgba(255, 255, 255, .8);
-    font-size: 24px;
-    animation: floatUp 8s linear infinite;
-    pointer-events: none;
-    z-index: 0;
+h1{font-size:30px}
+p{line-height:2}
+input{
+ width:90%;padding:14px;border:2px solid #efa3c4;
+ border-radius:14px;font-size:18px;text-align:center;
 }
-
-@keyframes floatUp {
-    from {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-    20% { opacity: 1; }
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+button{
+ border:0;border-radius:30px;padding:13px 25px;
+ background:#e84b91;color:white;font-size:17px;
+ cursor:pointer;margin:10px;
 }
-
-.container {
-    position: relative;
-    z-index: 1;
-    width: min(92%, 600px);
-    margin: auto;
-    padding: 35px 15px;
+button:active{transform:scale(.96)}
+#message{color:#d32668}
+.heart{
+ position:fixed;bottom:-40px;color:#fff9;
+ animation:rise 9s linear infinite;pointer-events:none;
+ z-index:0
 }
-
-.card {
-    background: rgba(255,255,255,.75);
-    border: 1px solid white;
-    border-radius: 25px;
-    padding: 28px 18px;
-    box-shadow: 0 10px 35px rgba(150,40,90,.15);
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
-
-h1 {
-    font-size: 32px;
+.content{position:relative;z-index:1;width:100%}
+#tree{
+ width:min(95%,430px);
+ max-height:65vh;
+ object-fit:contain;
+ border-radius:20px;
+ display:block;
+ margin:20px auto;
 }
-
-button {
-    border: none;
-    border-radius: 30px;
-    padding: 13px 28px;
-    background: #e94d91;
-    color: white;
-    font-size: 18px;
-    cursor: pointer;
-    margin-top: 15px;
+.date{font-size:24px;font-weight:bold}
+#envelope{
+ width:180px;height:120px;background:#e9a1bd;
+ margin:30px auto;position:relative;
+ border-radius:8px;cursor:pointer;
+ box-shadow:0 8px 20px #9c315044;
 }
-
-input {
-    width: 85%;
-    padding: 13px;
-    border: 2px solid #f3a2c4;
-    border-radius: 15px;
-    font-size: 18px;
-    text-align: center;
-    outline: none;
+#envelope:before{
+ content:"";position:absolute;top:0;left:0;
+ border-left:90px solid transparent;
+ border-right:90px solid transparent;
+ border-top:70px solid #d978a0;
+ transform-origin:top;
+ transition:.8s;z-index:2;
 }
-
-.page {
-    display: none;
+#envelope.open:before{transform:rotateX(180deg)}
+#letterPage{
+ position:fixed;inset:0;background:#fff8f2;
+ z-index:10;padding:0;
 }
-
-.page.active {
-    display: block;
+#letterPage img{
+ width:100%;height:100%;object-fit:contain;
 }
-
-#letterImage {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #fff8f3;
+#adminButton{
+ position:fixed;bottom:8px;left:8px;
+ z-index:50;padding:7px 12px;
+ font-size:12px;opacity:.8;
 }
-
-#letterPage {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    background: #fff8f3;
-    padding: 0;
+#adminPanel{
+ position:fixed;inset:0;background:#fff0f6;
+ z-index:60;overflow:auto;padding:25px;
+ display:none;
 }
-
-#letterPage.active {
-    display: block;
+#adminPanel input{max-width:350px}
+#adminPanel pre{
+ background:white;padding:15px;border-radius:12px;
+ text-align:right;white-space:pre-wrap;
 }
-
-#letterPage img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.admin-button {
-    position: fixed;
-    bottom: 8px;
-    left: 8px;
-    z-index: 30;
-    font-size: 11px;
-    padding: 7px 12px;
-    opacity: .65;
-}
+.small{font-size:12px;color:#87536b}
 </style>
 </head>
 
@@ -132,80 +101,129 @@ input {
 
 <div id="hearts"></div>
 
-<div class="container">
+<main class="content">
 
-    <section id="loginPage" class="page active">
-        <div class="card">
-            <h1>❤️ أهلاً بيكي ❤️</h1>
-            <p>عندك مفاجأة صغيرة مستنياكي</p>
-            <p>اكتبي كلمة السر</p>
+<section id="loginPage" class="page active">
+ <div class="card">
+  <h1>أهلاً بيكي ❤️</h1>
+  <p>في مفاجأة صغيرة مستنياكي</p>
+  <input id="visitorPassword" type="password" placeholder="كلمة السر">
+  <br>
+  <button onclick="enterSite()">دخول ❤️</button>
+  <p id="message"></p>
+  <p class="small">يتم تسجيل الزيارات والتفاعلات الأساسية داخل الموقع.</p>
+ </div>
+</section>
 
-            <input id="visitorPassword" type="password"
-                   placeholder="كلمة السر">
+<section id="birthdayPage" class="page">
+ <div class="card">
+  <h1>كل سنة وإنتِ طيبة يا منة ❤️</h1>
+  <div class="date">02 / 12 / 2008</div>
+  <h3>أهم حدث في السنة ✨</h3>
+  <p>في اليوم ده اتولدت أجمل بنت في العالم ❤️</p>
 
-            <br>
-            <button onclick="enterSite()">دخول ❤️</button>
-            <p id="loginMessage"></p>
-        </div>
-    </section>
+  <img id="tree" src="tree.jpg" alt="شجرة الكريسماس">
 
-    <section id="birthdayPage" class="page">
-        <div class="card">
-            <h1>كل سنة وإنتِ طيبة يا منة ❤️</h1>
-            <h2>02 / 12 / 2008</h2>
-            <h3>أهم حدث في السنة ✨</h3>
-            <p>اتولدت أجمل بنت في العالم ❤️</p>
+  <p>وجودك بيخلي لكل حاجة معنى أجمل 🎄</p>
 
-            <button onclick="openEnvelope()">افتحي الجواب 💌</button>
-        </div>
-    </section>
+  <h2>رسالة صغيرة ليكي 💌</h2>
+  <div id="envelope" onclick="openEnvelope()"></div>
+  <p>اضغطي على الظرف عشان تفتحي الرسالة</p>
+ </div>
+</section>
 
-    <section id="letterPage" class="page">
-        <img id="letterImage" src="letter.webp"
-             alt="الرسالة المكتوبة بخط اليد">
-    </section>
+<section id="letterPage" class="page">
+ <img src="letter.webp" alt="الرسالة المكتوبة">
+</section>
 
+</main>
+
+<button id="adminButton" onclick="openAdmin()">Admin</button>
+
+<div id="adminPanel">
+ <h2>لوحة الإدارة</h2>
+ <div id="adminLogin">
+  <p>كلمة مرور الإدارة</p>
+  <input id="adminPassword" type="password" placeholder="كلمة المرور">
+  <br>
+  <button onclick="adminLogin()">دخول</button>
+  <p id="adminError"></p>
+ </div>
+ <div id="adminData" style="display:none">
+  <h3>إحصائيات الموقع</h3>
+  <pre id="stats">جاري تحميل البيانات...</pre>
+  <button onclick="loadAdminData()">تحديث</button>
+ </div>
+ <button onclick="closeAdmin()">إغلاق</button>
 </div>
 
-<button class="admin-button" onclick="openAdmin()">Admin</button>
-
 <script>
-const hearts = document.getElementById("hearts");
+const API = "https://script.google.com/macros/s/AKfycby6rcIB0vLv09Jm1aKuaRxpzx2I2-O9OC3A1fO9HLO3kFLhzOhCknvNq8w7XhmV8moaew/exec";
 
-for (let i = 0; i < 22; i++) {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.textContent = "♥";
-    heart.style.left = Math.random() * 100 + "%";
-    heart.style.animationDelay = Math.random() * 8 + "s";
-    heart.style.animationDuration = (6 + Math.random() * 6) + "s";
-    hearts.appendChild(heart);
+const sessionId = crypto.randomUUID
+ ? crypto.randomUUID()
+ : String(Date.now()) + Math.random();
+
+let startedAt = Date.now();
+
+function logEvent(eventName){
+ const data = new URLSearchParams({
+  event:eventName,
+  session:sessionId
+ });
+ fetch(API,{method:"POST",mode:"no-cors",body:data});
 }
 
-function showPage(id) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-    document.getElementById(id).classList.add("active");
+for(let i=0;i<25;i++){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent="♥";
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDelay=Math.random()*8+"s";
+ h.style.fontSize=(15+Math.random()*25)+"px";
+ document.getElementById("hearts").appendChild(h);
 }
 
-function enterSite() {
-    const password = document.getElementById("visitorPassword").value;
-
-    if (password === "2008") {
-        showPage("birthdayPage");
-    } else {
-        document.getElementById("loginMessage").textContent =
-            "كلمة السر مش صحيحة ❤️";
-    }
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
 }
 
-function openEnvelope() {
-    showPage("letterPage");
+function enterSite(){
+ const value=document.getElementById("visitorPassword").value;
+ if(value==="2008"){
+  logEvent("successful_login");
+  showPage("birthdayPage");
+  logEvent("birthday_page_view");
+ }else{
+  document.getElementById("message").textContent="كلمة السر غير صحيحة ❤️";
+  logEvent("failed_login");
+ }
 }
 
-function openAdmin() {
-    alert("لوحة الإدارة هنركبها في الخطوة الجاية.");
+function openEnvelope(){
+ document.getElementById("envelope").classList.add("open");
+ logEvent("letter_opened");
+ setTimeout(()=>showPage("letterPage"),650);
+}
+
+function openAdmin(){
+ document.getElementById("adminPanel").style.display="block";
+ logEvent("admin_panel_opened");
+}
+
+function closeAdmin(){
+ document.getElementById("adminPanel").style.display="none";
+}
+
+function adminLogin(){
+ const password=document.getElementById("adminPassword").value;
+ if(password==="6101981"){
+  document.getElementById("adminError").textContent=
+   "تنبيه: يلزم تفعيل التحقق الآمن على الخادم قبل عرض السجلات.";
+ }else{
+  document.getElementById("adminError").textContent="كلمة المرور غير صحيحة";
+ }
 }
 </script>
 
