@@ -3,228 +3,1066 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>إلى منة ❤️</title>
+<title>مفاجأة منة ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial;
- background:linear-gradient(135deg,#ffe0ed,#f6a9ca,#fce4ef);
- color:#85264f;
- text-align:center;
- min-height:100vh;
- overflow-x:hidden;
+:root {
+  --pink: #ff5c9a;
+  --dark-pink: #d63384;
+  --glass: rgba(255,255,255,.12);
 }
-.page{display:none;min-height:100vh;padding:25px 15px}
-.page.active{display:flex;align-items:center;justify-content:center}
-.card{
- width:min(95%,520px);
- padding:30px 20px;
- border-radius:25px;
- background:#ffffffd9;
- box-shadow:0 10px 35px #a52d6030;
+
+* {
+  box-sizing: border-box;
 }
-h1{font-size:30px}
-p{line-height:2}
-input{
- width:90%;padding:14px;border:2px solid #efa3c4;
- border-radius:14px;font-size:18px;text-align:center;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Cairo', sans-serif;
+  color: white;
+  overflow-x: hidden;
+  background: linear-gradient(135deg,#23051d,#650d43,#180b2e);
 }
-button{
- border:0;border-radius:30px;padding:13px 25px;
- background:#e84b91;color:white;font-size:17px;
- cursor:pointer;margin:10px;
+
+button, input {
+  font-family: inherit;
 }
-button:active{transform:scale(.96)}
-#message{color:#d32668}
-.heart{
- position:fixed;bottom:-40px;color:#fff9;
- animation:rise 9s linear infinite;pointer-events:none;
- z-index:0
+
+button {
+  cursor: pointer;
+  border: none;
 }
-@keyframes rise{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 25px 16px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
 }
-.content{position:relative;z-index:1;width:100%}
-#tree{
- width:min(95%,430px);
- max-height:65vh;
- object-fit:contain;
- border-radius:20px;
- display:block;
- margin:20px auto;
+
+.page.active {
+  display: flex;
 }
-.date{font-size:24px;font-weight:bold}
-#envelope{
- width:180px;height:120px;background:#e9a1bd;
- margin:30px auto;position:relative;
- border-radius:8px;cursor:pointer;
- box-shadow:0 8px 20px #9c315044;
+
+.card {
+  width: min(92%, 470px);
+  padding: 30px 22px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 25px;
+  background: var(--glass);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 45px rgba(0,0,0,.25);
 }
-#envelope:before{
- content:"";position:absolute;top:0;left:0;
- border-left:90px solid transparent;
- border-right:90px solid transparent;
- border-top:70px solid #d978a0;
- transform-origin:top;
- transition:.8s;z-index:2;
+
+h1, h2, p {
+  margin-top: 0;
 }
-#envelope.open:before{transform:rotateX(180deg)}
-#letterPage{
- position:fixed;inset:0;background:#fff8f2;
- z-index:10;padding:0;
+
+h1 {
+  font-size: clamp(25px,6vw,38px);
 }
-#letterPage img{
- width:100%;height:100%;object-fit:contain;
+
+p {
+  line-height: 1.9;
 }
-#adminButton{
- position:fixed;bottom:8px;left:8px;
- z-index:50;padding:7px 12px;
- font-size:12px;opacity:.8;
+
+.main-btn {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  margin-top: 15px;
+  border-radius: 30px;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  background: linear-gradient(135deg,#ff70a8,#d63384);
+  box-shadow: 0 7px 22px rgba(255,70,140,.3);
+  transition: .25s;
 }
-#adminPanel{
- position:fixed;inset:0;background:#fff0f6;
- z-index:60;overflow:auto;padding:25px;
- display:none;
+
+.main-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
 }
-#adminPanel input{max-width:350px}
-#adminPanel pre{
- background:white;padding:15px;border-radius:12px;
- text-align:right;white-space:pre-wrap;
+
+.secondary-btn {
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
 }
-.small{font-size:12px;color:#87536b}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 15px;
+  outline: none;
+  text-align: center;
+  font-size: 20px;
+  color: white;
+  background: rgba(255,255,255,.12);
+  margin: 12px 0;
+}
+
+input::placeholder {
+  color: rgba(255,255,255,.65);
+}
+
+.error {
+  color: #ffb6cf;
+  min-height: 25px;
+  font-size: 14px;
+}
+
+/* خلفية القلوب */
+
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  opacity: .5;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: .55; }
+  to {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* شاشة الاختيار */
+
+.choice-card {
+  max-width: 520px;
+}
+
+.choice-icon {
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+
+.choice-date {
+  display: block;
+  font-size: 13px;
+  opacity: .8;
+  margin-top: 4px;
+}
+
+/* عيد الميلاد */
+
+.birthday-page {
+  background:
+    radial-gradient(circle at top,#8e225f 0%,transparent 55%),
+    linear-gradient(140deg,#27051f,#6e174b,#220a35);
+}
+
+.birthday-title {
+  color: #ffd5e5;
+  text-shadow: 0 0 20px #ff5c9a;
+}
+
+.birthday-date {
+  display: inline-block;
+  padding: 9px 22px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.13);
+  letter-spacing: 3px;
+  margin: 10px 0;
+}
+
+.big-heart {
+  font-size: 75px;
+  animation: heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* الظرف */
+
+.envelope-area {
+  margin: 30px auto 10px;
+  width: 230px;
+  height: 155px;
+  position: relative;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: #ff8ab7;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.3);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffb0ce;
+  clip-path: polygon(0 0,50% 58%,100% 0);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "❤️";
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 30px;
+  z-index: 4;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope-hint {
+  margin-top: 20px;
+  color: #ffd7e7;
+  font-size: 14px;
+}
+
+/* ورقة الرسالة */
+
+.letter-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #fff8f4;
+  animation: paperOpen .8s ease;
+}
+
+.letter-overlay.show {
+  display: flex;
+}
+
+.letter-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff8f4;
+}
+
+.close-letter {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 55;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  color: white;
+  background: rgba(0,0,0,.65);
+  font-size: 22px;
+}
+
+@keyframes paperOpen {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* رأس السنة */
+
+.new-year-page {
+  background:
+    radial-gradient(ellipse at bottom,#17234d 0%,#080d26 60%,#030611 100%);
+  overflow: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%,white 99%,transparent),
+    radial-gradient(1px 1px at 70% 20%,white 99%,transparent),
+    radial-gradient(2px 2px at 80% 65%,white 99%,transparent),
+    radial-gradient(1px 1px at 40% 80%,white 99%,transparent),
+    radial-gradient(2px 2px at 55% 45%,white 99%,transparent),
+    radial-gradient(1px 1px at 10% 70%,white 99%,transparent);
+  background-size: 250px 250px;
+  animation: starsMove 30s linear infinite;
+}
+
+@keyframes starsMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-250px); }
+}
+
+.new-year-content {
+  width: min(95%,650px);
+  z-index: 2;
+}
+
+.new-year-title {
+  color: #ffe7a8;
+  text-shadow: 0 0 18px #e7b85b;
+}
+
+.tree-container {
+  width: 100%;
+  max-width: 430px;
+  height: min(55vh,480px);
+  margin: 15px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tree-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(.65);
+  filter: drop-shadow(0 0 25px rgba(255,220,120,.2));
+  transition: opacity 3s ease, transform 3s ease;
+}
+
+.tree-image.ready {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tree-hint {
+  color: #ffe8b2;
+  font-size: 14px;
+  opacity: .9;
+}
+
+/* رسالة رأس السنة */
+
+.new-year-message {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  padding: 25px 17px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2,5,20,.94);
+  overflow-y: auto;
+}
+
+.new-year-message.show {
+  display: flex;
+}
+
+.message-box {
+  width: min(95%,600px);
+  padding: 28px 22px;
+  border: 1px solid rgba(255,220,150,.5);
+  border-radius: 25px;
+  background: linear-gradient(145deg,rgba(28,40,75,.95),rgba(14,17,43,.98));
+  box-shadow: 0 0 40px rgba(255,210,120,.12);
+  animation: messageAppear 1s ease;
+}
+
+@keyframes messageAppear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-box p {
+  font-family: 'Amiri',serif;
+  font-size: 20px;
+  line-height: 2.1;
+  color: #fff1d2;
+  white-space: pre-line;
+}
+
+.signature {
+  color: #ffd98a;
+  font-size: 19px;
+  margin-top: 20px;
+}
+
+/* الإدارة */
+
+.admin-trigger {
+  position: fixed;
+  bottom: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 5px 10px;
+  border-radius: 15px;
+  color: rgba(255,255,255,.65);
+  background: rgba(0,0,0,.25);
+  font-size: 11px;
+}
+
+.admin-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,.88);
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.admin-modal.show {
+  display: block;
+}
+
+.admin-panel {
+  max-width: 750px;
+  margin: 20px auto;
+  padding: 22px;
+  border-radius: 20px;
+  background: #171729;
+  border: 1px solid #44445d;
+  text-align: right;
+}
+
+.admin-panel h2 {
+  text-align: center;
+  color: #ff8ab7;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.stat {
+  padding: 17px 10px;
+  text-align: center;
+  border-radius: 15px;
+  background: #292943;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: #ff8ab7;
+}
+
+.stat span {
+  font-size: 13px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 550px;
+}
+
+th,td {
+  padding: 10px 7px;
+  border-bottom: 1px solid #44445d;
+  text-align: center;
+}
+
+th {
+  color: #ff9fc4;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-actions button {
+  flex: 1;
+  min-width: 120px;
+}
+
+.small-note {
+  font-size: 11px;
+  opacity: .7;
+  margin-top: 15px;
+}
+
+@media(max-width:450px) {
+  .card { padding: 25px 17px; }
+  .tree-container { height: 48vh; }
+  .message-box p { font-size: 18px; }
+}
 </style>
 </head>
 
 <body>
 
-<div id="hearts"></div>
+<div class="floating-hearts" id="floatingHearts"></div>
 
-<main class="content">
+<!-- شاشة كلمة المرور -->
 
-<section id="loginPage" class="page active">
- <div class="card">
-  <h1>أهلاً بيكي ❤️</h1>
-  <p>في مفاجأة صغيرة مستنياكي</p>
-  <input id="visitorPassword" type="password" placeholder="كلمة السر">
-  <br>
-  <button onclick="enterSite()">دخول ❤️</button>
-  <p id="message"></p>
-  <p class="small">يتم تسجيل الزيارات والتفاعلات الأساسية داخل الموقع.</p>
- </div>
+<section class="page active" id="passwordPage">
+  <div class="card">
+    <div class="big-heart">❤️</div>
+    <h1>فيه مفاجأة مستنياكي</h1>
+    <p>بس الأول... لو فاكرة كلمة السر اكتبيها ❤️</p>
+
+    <input id="visitorPassword" type="password"
+           placeholder="كلمة المرور">
+
+    <button class="main-btn" onclick="checkPassword()">
+      دخول ❤️
+    </button>
+
+    <div class="error" id="passwordError"></div>
+  </div>
 </section>
 
-<section id="birthdayPage" class="page">
- <div class="card">
-  <h1>كل سنة وإنتِ طيبة يا منة ❤️</h1>
-  <div class="date">02 / 12 / 2008</div>
-  <h3>أهم حدث في السنة ✨</h3>
-  <p>في اليوم ده اتولدت أجمل بنت في العالم ❤️</p>
+<!-- شاشة الاختيار -->
 
-  <img id="tree" src="tree.jpg" alt="شجرة الكريسماس">
+<section class="page" id="choicePage">
+  <div class="card choice-card">
+    <div class="big-heart">💗</div>
+    <h1>اختاري مفاجأتك يا منة</h1>
+    <p>حضرتلك حاجتين مخصوص ❤️</p>
 
-  <p>وجودك بيخلي لكل حاجة معنى أجمل 🎄</p>
+    <button class="main-btn" onclick="openBirthday()">
+      🎂 مفاجأة عيد الميلاد
+      <span class="choice-date">2 / 12 / 2026</span>
+    </button>
 
-  <h2>رسالة صغيرة ليكي 💌</h2>
-  <div id="envelope" onclick="openEnvelope()"></div>
-  <p>اضغطي على الظرف عشان تفتحي الرسالة</p>
- </div>
+    <button class="main-btn secondary-btn" onclick="openNewYear()">
+      🎄 مفاجأة رأس السنة
+      <span class="choice-date">1 / 1 / 2027</span>
+    </button>
+  </div>
 </section>
 
-<section id="letterPage" class="page">
- <img src="letter.webp" alt="الرسالة المكتوبة">
+<!-- صفحة عيد الميلاد -->
+
+<section class="page birthday-page" id="birthdayPage">
+  <div class="card">
+    <div class="big-heart">❤️</div>
+
+    <h1 class="birthday-title">كل سنة وإنتي طيبة يا منة</h1>
+
+    <div class="birthday-date">02 / 12 / 2026</div>
+
+    <h2>أهم حدث في السنة 🎂</h2>
+
+    <p>
+      في اليوم ده اتولدت أجمل بنت في الدنيا ❤️
+    </p>
+
+    <div class="envelope-area" onclick="openLetter()">
+      <div class="envelope" id="envelope"></div>
+    </div>
+
+    <p class="envelope-hint">
+      دوسي على الظرف وافتحي جوابك ❤️
+    </p>
+
+    <button class="main-btn secondary-btn"
+            onclick="showPage('choicePage')">
+      رجوع
+    </button>
+  </div>
 </section>
 
-</main>
+<!-- صورة الجواب -->
 
-<button id="adminButton" onclick="openAdmin()">Admin</button>
+<div class="letter-overlay" id="letterOverlay">
+  <button class="close-letter" onclick="closeLetter()">×</button>
+  <img src="./letter.webp" alt="جواب من مصطفى إلى منة">
+</div>
 
-<div id="adminPanel">
- <h2>لوحة الإدارة</h2>
- <div id="adminLogin">
-  <p>كلمة مرور الإدارة</p>
-  <input id="adminPassword" type="password" placeholder="كلمة المرور">
-  <br>
-  <button onclick="adminLogin()">دخول</button>
-  <p id="adminError"></p>
- </div>
- <div id="adminData" style="display:none">
-  <h3>إحصائيات الموقع</h3>
-  <pre id="stats">جاري تحميل البيانات...</pre>
-  <button onclick="loadAdminData()">تحديث</button>
- </div>
- <button onclick="closeAdmin()">إغلاق</button>
+<!-- صفحة رأس السنة -->
+
+<section class="page new-year-page" id="newYearPage">
+  <div class="stars"></div>
+
+  <div class="new-year-content">
+    <h1 class="new-year-title">Happy New Year 2027 🎄</h1>
+
+    <p>سنة جديدة وأمنية جديدة ❤️</p>
+
+    <div class="tree-container" onclick="openNewYearMessage()">
+      <img src="./tree.jpg" class="tree-image"
+           id="treeImage" alt="Christmas Tree">
+    </div>
+
+    <p class="tree-hint" id="treeHint">
+      استني الشجرة تظهر... 🎄
+    </p>
+
+    <button class="main-btn secondary-btn"
+            onclick="showPage('choicePage')">
+      رجوع
+    </button>
+  </div>
+</section>
+
+<!-- رسالة رأس السنة -->
+
+<div class="new-year-message" id="newYearMessage">
+  <div class="message-box">
+    <h2 class="new-year-title">كل سنة وإنتي معايا ❤️</h2>
+
+    <p id="newYearText">
+كل سنة وإنتي أجمل حاجة في حياتي وكل سنة وإنتي معايا ومنورة أيامي يا منة.
+
+سنة جديدة بتبدأ وأول أمنية في قلبي إنك تفضلي معايا في كل السنين اللي جاية، وإن كل سنة تعدي علينا نكون أقرب لبعض وأسعد من السنة اللي قبلها.
+
+عايز أقولك إن وجودك في حياتي من أجمل الحاجات اللي حصلت، وإن كل لحظة حلوة بتبقى أحلى بوجودك.
+
+يا رب السنة الجديدة تكون مليانة فرحة وراحة ونجاح، وتحققي فيها كل اللي نفسك فيه، وتفضلي دايمًا مبسوطة.
+
+ربنا يخليكي لينا وتفضلي جمبنا على طول، وتكون كل أيامك أحلى من اللي قبلها.
+
+كل سنة وإنتي طيبة يا منة، وكل سنة وإنتي في حياتي ❤️
+    </p>
+
+    <div class="signature">
+      من مصطفى إبراهيم ❤️🎄
+    </div>
+
+    <button class="main-btn"
+            onclick="closeNewYearMessage()">
+      رجوع للشجرة 🎄
+    </button>
+  </div>
+</div>
+
+<!-- زر الإدارة -->
+
+<button class="admin-trigger" onclick="openAdmin()">
+  Admin
+</button>
+
+<!-- لوحة الإدارة -->
+
+<div class="admin-modal" id="adminModal">
+  <div class="admin-panel">
+
+    <h2>لوحة الإدارة 🔐</h2>
+
+    <div id="adminLogin">
+      <p>اكتب كلمة مرور الإدارة</p>
+      <input type="password" id="adminPassword"
+             placeholder="كلمة مرور الإدارة">
+
+      <button class="main-btn" onclick="loadAdmin()">
+        دخول
+      </button>
+
+      <div class="error" id="adminError"></div>
+    </div>
+
+    <div id="adminDashboard" style="display:none">
+
+      <div class="admin-stats">
+        <div class="stat">
+          <strong id="totalEvents">0</strong>
+          <span>إجمالي الأحداث</span>
+        </div>
+
+        <div class="stat">
+          <strong id="totalViews">0</strong>
+          <span>مشاهدات الصفحات</span>
+        </div>
+
+        <div class="stat">
+          <strong id="totalSuccess">0</strong>
+          <span>محاولات الدخول الناجحة</span>
+        </div>
+
+        <div class="stat">
+          <strong id="totalFailed">0</strong>
+          <span>محاولات الدخول الفاشلة</span>
+        </div>
+      </div>
+
+      <h3>آخر الأنشطة</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>النشاط</th>
+              <th>الصفحة</th>
+              <th>التفاصيل</th>
+            </tr>
+          </thead>
+          <tbody id="activityRows"></tbody>
+        </table>
+      </div>
+
+      <p class="small-note">
+        يتم عرض آخر 200 حدث مسجل في Google Sheets.
+      </p>
+    </div>
+
+    <div class="admin-actions">
+      <button class="main-btn secondary-btn"
+              onclick="closeAdmin()">إغلاق</button>
+
+      <button class="main-btn"
+              onclick="loadAdmin()"
+              id="refreshAdmin"
+              style="display:none">تحديث</button>
+    </div>
+  </div>
 </div>
 
 <script>
-const API = "https://script.google.com/macros/s/AKfycby6rcIB0vLv09Jm1aKuaRxpzx2I2-O9OC3A1fO9HLO3kFLhzOhCknvNq8w7XhmV8moaew/exec";
+/* إعدادات الموقع */
 
-const sessionId = crypto.randomUUID
- ? crypto.randomUUID()
- : String(Date.now()) + Math.random();
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycby6rcIB0vLv09Jm1aKuaRxpzx2I2-O9OC3A1fO9HLO3kFLhzOhCknvNq8w7XhmV8moaew/exec";
 
-let startedAt = Date.now();
+const VISITOR_PASSWORD = "2008";
 
-function logEvent(eventName){
- const data = new URLSearchParams({
-  event:eventName,
-  session:sessionId
- });
- fetch(API,{method:"POST",mode:"no-cors",body:data});
+let currentPage = "passwordPage";
+let sessionId = "";
+let sessionStarted = Date.now();
+let treeIsReady = false;
+let adminPasswordValue = "";
+
+/* إنشاء رقم جلسة عشوائي */
+
+function createSessionId() {
+  return "session_" +
+    Date.now() + "_" +
+    Math.random().toString(36).slice(2,10);
 }
 
-for(let i=0;i<25;i++){
- const h=document.createElement("div");
- h.className="heart";
- h.textContent="♥";
- h.style.left=Math.random()*100+"%";
- h.style.animationDelay=Math.random()*8+"s";
- h.style.fontSize=(15+Math.random()*25)+"px";
- document.getElementById("hearts").appendChild(h);
+sessionId = createSessionId();
+
+/* تسجيل الأحداث */
+
+function logEvent(event, page, detail = "", duration = 0) {
+  const payload = {
+    action: "log",
+    event: event,
+    page: page || "",
+    detail: detail || "",
+    duration: Number(duration) || 0,
+    session: sessionId
+  };
+
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
 }
 
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+/* تسجيل بداية الزيارة */
+
+logEvent("page_view", "passwordPage", "زيارة جديدة");
+
+/* التنقل بين الصفحات */
+
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+
+  currentPage = pageId;
+
+  logEvent("page_view", pageId, "فتح الصفحة");
+
+  if (pageId !== "birthdayPage") {
+    closeLetter();
+  }
+
+  if (pageId !== "newYearPage") {
+    closeNewYearMessage();
+  }
 }
 
-function enterSite(){
- const value=document.getElementById("visitorPassword").value;
- if(value==="2008"){
-  logEvent("successful_login");
+/* كلمة مرور الزوار */
+
+function checkPassword() {
+  const value =
+    document.getElementById("visitorPassword").value;
+
+  if (value === VISITOR_PASSWORD) {
+    document.getElementById("passwordError").textContent = "";
+
+    logEvent("login_success", "passwordPage", "دخول ناجح");
+
+    showPage("choicePage");
+  } else {
+    document.getElementById("passwordError").textContent =
+      "كلمة المرور مش صحيحة، حاولي تاني ❤️";
+
+    logEvent("login_failed", "passwordPage", "كلمة مرور غير صحيحة");
+  }
+}
+
+/* السماح بزر Enter */
+
+document.getElementById("visitorPassword")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") checkPassword();
+  });
+
+/* عيد الميلاد */
+
+function openBirthday() {
   showPage("birthdayPage");
-  logEvent("birthday_page_view");
- }else{
-  document.getElementById("message").textContent="كلمة السر غير صحيحة ❤️";
-  logEvent("failed_login");
- }
 }
 
-function openEnvelope(){
- document.getElementById("envelope").classList.add("open");
- logEvent("letter_opened");
- setTimeout(()=>showPage("letterPage"),650);
+function openLetter() {
+  document.getElementById("envelope").classList.add("open");
+
+  setTimeout(() => {
+    document.getElementById("letterOverlay")
+      .classList.add("show");
+  }, 450);
+
+  logEvent("button_click", "birthdayPage", "فتح الجواب");
 }
 
-function openAdmin(){
- document.getElementById("adminPanel").style.display="block";
- logEvent("admin_panel_opened");
+function closeLetter() {
+  document.getElementById("letterOverlay")
+    .classList.remove("show");
+
+  document.getElementById("envelope")
+    .classList.remove("open");
 }
 
-function closeAdmin(){
- document.getElementById("adminPanel").style.display="none";
+/* رأس السنة */
+
+function openNewYear() {
+  showPage("newYearPage");
+
+  treeIsReady = false;
+
+  const tree = document.getElementById("treeImage");
+  const hint = document.getElementById("treeHint");
+
+  tree.classList.remove("ready");
+  hint.textContent = "استني الشجرة تظهر... 🎄";
+
+  setTimeout(() => {
+    tree.classList.add("ready");
+
+    setTimeout(() => {
+      treeIsReady = true;
+      hint.textContent = "دوسي على الشجرة عشان تشوفي رسالتك ❤️";
+    }, 3000);
+
+  }, 300);
 }
 
-function adminLogin(){
- const password=document.getElementById("adminPassword").value;
- if(password==="6101981"){
-  document.getElementById("adminError").textContent=
-   "تنبيه: يلزم تفعيل التحقق الآمن على الخادم قبل عرض السجلات.";
- }else{
-  document.getElementById("adminError").textContent="كلمة المرور غير صحيحة";
- }
+function openNewYearMessage() {
+  if (!treeIsReady) return;
+
+  document.getElementById("newYearMessage")
+    .classList.add("show");
+
+  logEvent("button_click", "newYearPage", "فتح رسالة رأس السنة");
 }
+
+function closeNewYearMessage() {
+  document.getElementById("newYearMessage")
+    .classList.remove("show");
+}
+
+/* القلوب المتحركة */
+
+function createHearts() {
+  const container =
+    document.getElementById("floatingHearts");
+
+  const symbols = ["❤️","💕","💗","💖","💘"];
+
+  for (let i = 0; i < 18; i++) {
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.animationDuration =
+      (8 + Math.random() * 12) + "s";
+
+    heart.style.animationDelay =
+      (Math.random() * 10) + "s";
+
+    heart.style.fontSize =
+      (12 + Math.random() * 20) + "px";
+
+    container.appendChild(heart);
+  }
+}
+
+createHearts();
+
+/* لوحة الإدارة */
+
+function openAdmin() {
+  document.getElementById("adminModal")
+    .classList.add("show");
+
+  document.getElementById("adminLogin").style.display = "block";
+  document.getElementById("adminDashboard").style.display = "none";
+  document.getElementById("refreshAdmin").style.display = "none";
+  document.getElementById("adminError").textContent = "";
+  document.getElementById("adminPassword").value = "";
+}
+
+function closeAdmin() {
+  document.getElementById("adminModal")
+    .classList.remove("show");
+}
+
+function loadAdmin() {
+  const password =
+    document.getElementById("adminPassword").value;
+
+  if (password) {
+    adminPasswordValue = password;
+  }
+
+  if (!adminPasswordValue) {
+    document.getElementById("adminError").textContent =
+      "اكتب كلمة المرور أولًا";
+    return;
+  }
+
+  document.getElementById("adminError").textContent =
+    "جاري تحميل البيانات...";
+
+  const callbackName =
+    "adminCallback_" + Date.now();
+
+  window[callbackName] = function(data) {
+    document.getElementById("adminError").textContent = "";
+
+    if (!data || !data.success) {
+      document.getElementById("adminError").textContent =
+        "كلمة المرور غير صحيحة أو حدث خطأ في الاتصال";
+
+      adminPasswordValue = "";
+      return;
+    }
+
+    document.getElementById("adminLogin").style.display = "none";
+    document.getElementById("adminDashboard").style.display = "block";
+    document.getElementById("refreshAdmin").style.display = "block";
+
+    renderAdmin(data);
+
+    delete window[callbackName];
+    script.remove();
+  };
+
+  const script = document.createElement("script");
+
+  script.src =
+    SCRIPT_URL +
+    "?action=admin" +
+    "&password=" + encodeURIComponent(adminPasswordValue) +
+    "&callback=" + callbackName;
+
+  script.onerror = function() {
+    document.getElementById("adminError").textContent =
+      "تعذر الاتصال بالخادم. حاول مرة أخرى.";
+
+    delete window[callbackName];
+    script.remove();
+  };
+
+  document.body.appendChild(script);
+}
+
+function renderAdmin(data) {
+  const records = data.records || [];
+
+  document.getElementById("totalEvents").textContent =
+    data.total || 0;
+
+  document.getElementById("totalViews").textContent =
+    records.filter(row => row[1] === "page_view").length;
+
+  document.getElementById("totalSuccess").textContent =
+    records.filter(row => row[1] === "login_success").length;
+
+  document.getElementById("totalFailed").textContent =
+    records.filter(row => row[1] === "login_failed").length;
+
+  const tbody = document.getElementById("activityRows");
+  tbody.replaceChildren();
+
+  records.forEach(row => {
+    const tr = document.createElement("tr");
+
+    let date = row[0] || "";
+    if (date instanceof Array) date = date.join(" ");
+
+    [date, row[1], row[2], row[3]].forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value == null ? "" : String(value);
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+/* تسجيل مدة الجلسة عند مغادرة الصفحة */
+
+window.addEventListener("pagehide", () => {
+  const duration = Math.round(
+    (Date.now() - sessionStarted) / 1000
+  );
+
+  logEvent(
+    "session_end",
+    currentPage,
+    "انتهاء الجلسة",
+    duration
+  );
+});
 </script>
 
 </body>
